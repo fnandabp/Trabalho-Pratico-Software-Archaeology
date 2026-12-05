@@ -1,4 +1,4 @@
-## Personas e Job To Be Done
+# Personas e Job To Be Done
 
 **Persona 1: Fernanda, estudante de Sistemas de Informação**
 
