@@ -29,7 +29,7 @@
 
 **Descrição:** O sistema deve ser compilado e executado em diferentes sistemas operacionais sem restrições de funcionalidades.
 
-**Evidência:** O repositório tem pastas de instalação separadas para cada sistema: windows-setup/, linux-setup/ e mac-setup/.
+**Evidência:** O repositório tem pastas de instalação separadas para cada sistema: `windows-setup/`, `linux-setup/` e `mac-setup/`.
 
 ## Confiabilidade e recuperação de falhas
 
