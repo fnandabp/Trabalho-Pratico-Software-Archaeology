@@ -1,4 +1,4 @@
-## Ética e responsabilidade
+# Ética e responsabilidade
 
 **Questão 1: Acessibilidade e inclusão linguística**
 
@@ -8,6 +8,6 @@
 
 **Questão 2: Privacidade e dados nos arquivos**
 
-*Problema:* o Xournal++ guarda anotações pessoais e escolares em `.xopp` (XML gzipado). Há também gravação de áudio junto das notas (README cita "Audio recording and playback"), além de autosaves em cache (visto no log da issue #5356, `~/.cache/xournalpp/autosaves`). Caminhos de arquivos gravados no documento podem expor nomes de pastas e usuários ao compartilhar o arquivo.
+*Problema:* o Xournal++ guarda anotações pessoais e escolares em `.xopp` (XML gzipado). Há também gravação de áudio junto das notas, além de autosaves em cache. Caminhos de arquivos gravados no documento podem expor nomes de pastas e usuários ao compartilhar o arquivo.
 
-*Responsabilidade do engenheiro:* minimizar dados pessoais em paths gravados (caminhos relativos, como já testado em `normalizeAssetPath`), informar o usuário sobre autosaves e áudio, e não incluir dados pessoais em testes/PRs. **[VERIFICAR]** no código como paths absolutos são gravados antes de afirmar algo mais forte.
+*Responsabilidade do engenheiro:* minimizar dados pessoais em paths gravados (caminhos relativos, como já testado em `normalizeAssetPath`), informar o usuário sobre autosaves e áudio, e não incluir dados pessoais em testes/PRs.
