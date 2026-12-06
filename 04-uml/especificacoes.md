@@ -1,23 +1,21 @@
 # UML e compreensão do sistema
 
-Os diagramas produzidos pelos alunos correspondem ao caminho percorrido por uma funcionalidade específica dentro do software: o recurso de borracha. A ferramenta de modelagem escolhida para geração dos mesmos foi o PlantUML via VSCode.
+A produção dos diagramas partiu do mapeamento de uma das funcionalidades do software: alterar a espessura da caneta (pen thickness). A ferramenta de modelagem escolhida para geração dos mesmos foi o PlantUML via VSCode.
 
-A modelagem foi feita a partir da análise do código fonte disponível. A pasta src/ contém a implementação das funcionalidades do Xournal++. Exploraremos sua subpasta core/, que contém o núcleo funcional do sistema. Dentro de core/, a funcionalidade precisa passar por dentro de 6 outras subpastas, cada uma com uma função na arquitetura:
+Dentro do código fonte, percorremos 3 subpastas de src/core/:
+GUI → Action: o clique em um ToolButton dispara a ação GTK win.tool-size, com o nível escolhido como parâmetro.
+Action → Control: o ActionDatabase chama ActionProperties<TOOL_SIZE>::callback, que chama Control::setToolSize(size). Pelo menu "Pen → Size", o caminho é TOOL_PEN_SIZE, que vai direto em ToolHandler::setPenSize().
+Se houver seleção: o Control chama EditSelection::setSize(...). Isso altera Stroke::setWidth() nos traços selecionados e registra uma SizeUndoAction no undo.
+Control → ToolHandler → Tool: ToolHandler::setSize() limita o valor ao intervalo válido e grava o nível na ferramenta ativa com ToolBase::setSize().
+Volta pelo Observer: o ToolHandler avisa o ToolListener, que é implementado pelo próprio Control, por meio de toolSizeChanged(). O Control então:
+atualiza o estado das ações, o que sincroniza os botões e os itens do menu;
+chama XournalppCursor::updateCursor().
+No próximo traço: InputHandler::createStroke() chama ToolHandler::getThickness(), que devolve thickness[getSize()] da ferramenta, e grava o resultado com Stroke::setWidth().
+A caneta tem estes valores padrão: 0.42 / 0.85 / 1.41 / 2.26 / 5.67 pt (aproximadamente 0.15 / 0.3 / 0.5 / 0.8 / 2 mm). Eles são definidos no construtor do ToolHandler.
 
-gui/inputdevices: a pasta gui/ possui foco nos componentes relacionados à interface gráfica e é responsável pela captura do evento. 
-
-control/: ao controle das operações e interações do programa. O que acontece quando o usuário seleciona a ferramenta de borracha, como essa ação é encaminhada para o componente responsável e como o programa controla essa operação.
-
-model/: representa as entidades e estruturas que compõem o domínio do software
-
-plugin/: o Xournal++ permite extensões utilizando Lua. Essa pasta é um lugar imortante para investigar como o programa integra essas extensões ao seu funcionamento
-
-undo/: responsavel por funcionalidades relacionadas ao histórico de oerações
-
-view/: como os elementos do documento são apresentados visualmente
+Padrões que aparecem no fluxo: Command (Actions do GTK + ActionProperties), Observer (ToolListener), Mediator (Control) e Composição (ToolHandler contém as Tools).
 
 ## Diagrama de Classes
-Nesse diagrama existem 17 classes, todas recebendo o nome encontrado no código fonte original do software. 
 
 ## Diagrama de Sequência
 
