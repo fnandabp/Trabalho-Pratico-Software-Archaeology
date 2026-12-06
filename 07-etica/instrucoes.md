@@ -1,20 +1,13 @@
-A dupla deverá identificar e discutir pelo menos 2 questões éticas relacionadas ao software analisado.
-Podem ser considerados temas como:
+## Ética e responsabilidade
 
-• privacidade
+**Questão 1: Acessibilidade e inclusão linguística**
 
-• segurança
+*Problema:* Se caminhos com acentos ou alfabetos não latinos falham no Windows, o software funciona pior para falantes de português, japonês, árabe etc. O projeto também mantém traduções via Crowdin (README), o que mostra preocupação com idiomas.
 
-• acessibilidade
+*Responsabilidade do engenheiro:* não tratar ASCII como padrão universal; testar com dados reais de usuários diversos; documentar limitações conhecidas.
 
-• licenciamento
+**Questão 2: Privacidade e dados nos arquivos**
 
-• uso de dados
+*Problema:* o Xournal++ guarda anotações pessoais e escolares em `.xopp` (XML gzipado). Há também gravação de áudio junto das notas (README cita "Audio recording and playback"), além de autosaves em cache (visto no log da issue #5356, `~/.cache/xournalpp/autosaves`). Caminhos de arquivos gravados no documento podem expor nomes de pastas e usuários ao compartilhar o arquivo.
 
-• inteligência artificial
-
-• responsabilidade sobre vulnerabilidades
-
-• sustentabilidade
-
-• impacto social
+*Responsabilidade do engenheiro:* minimizar dados pessoais em paths gravados (caminhos relativos, como já testado em `normalizeAssetPath`), informar o usuário sobre autosaves e áudio, e não incluir dados pessoais em testes/PRs. **[VERIFICAR]** no código como paths absolutos são gravados antes de afirmar algo mais forte.
