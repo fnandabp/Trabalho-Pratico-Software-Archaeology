@@ -72,6 +72,7 @@ Algumas das funcionalidades presentes no software são:
 •	Suporte a plugins via scripts em Lua
 
 ## Tecnologias utilizadas
+O Xournal++ é desenvolvido em C++ (C++17), com interface em GTK3 (Cairo/Pango), e usa Poppler para renderizar PDFs, GtkSourceView no editor LaTeX e Lua para plugins. O build é feito com CMake. O projeto usa GitHub com CI, clang-format para padronização de código e Crowdin para traduções, e é distribuído para Linux, macOS e Windows (Flatpak, Snap, AppImage, .deb).
 	
 ## Licença
 O Xournal++ possui GPL-2.0 license (Licença Pública Geral GNU versão 2, ou GPLv2). Essa é uma  licença de software livre criada em 1991 pela Free Software Foundation (FSF) e garante que qualquer pessoa execute, estude, modifique e redistribua o software livremente.
