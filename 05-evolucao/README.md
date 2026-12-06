@@ -6,14 +6,17 @@ Versão analisada do repositório: `master`, commit `17211d9a19110ade86bd6ebeb97
 
 ## 6.1 Proposta
 
-| Item | Descrição |
-|---|---|
-| **Problema** | Quem chega ao projeto não encontra uma visão geral de como o código está organizado. Para entender onde mexer, precisa ler `src/core/` (control, model, gui, view, undo, pdf…) por conta própria. |
-| **Usuário afetado** | Contribuidores novos, que são o público do `CONTRIBUTING.md` (ex.: estudantes que querem resolver uma issue `good first issue`). Também mantenedores, que respondem às mesmas dúvidas. |
-| **Evidência** | Ver tabela abaixo. |
-| **Solução proposta** | Criar `development/documentation/Architecture.md` com os cinco diagramas e uma tabela "elemento do diagrama → arquivo", e linkar a página a partir de `development/README` e do `CONTRIBUTING.md`. |
-| **Benefício esperado** | Reduz o tempo para localizar onde uma mudança deve ser feita; deixa o conhecimento fora da cabeça de poucos mantenedores; os diagramas ficam versionados junto do código. |
-| **Prioridade** | Média. Não corrige bug nem bloqueia usuário final, mas é de baixo risco e alto valor para a comunidade. |
+**Problema:** Atualmente, o projeto não possui nenhum tipo de representação visual do código anexada à documentação. Possíveis contribuidores precisam ler `src/core/` por conta própria para entender a estrutura do software.
+
+**Usuário afetado:** Contribuidores novos e mantedores que desejam fazer algum tipo de manutenção no código-fonte poderiam se beneficiar com essa proposta, já que conseguiriam localizar com mais facilidade como são os relacionamentos entre classes e estruturas componentes do sistema.
+
+**Evidência**
+
+**Solução proposta:** Criar `development/documentation/Architecture.md` com os cinco diagramas e uma tabela "elemento do diagrama → arquivo", e linkar a página a partir de `development/README` e do `CONTRIBUTING.md`.
+
+**Benefício esperado:** Redução no tempo para localizar onde uma mudança deve ser feita; deixa o conhecimento fora da cabeça de poucos mantenedores; os diagramas ficam versionados junto do código.
+
+**Prioridade:** Média. Não corrige bug nem bloqueia usuário final, mas é de baixo risco e alto valor para a comunidade.
 
 ### Evidências (cada uma foi conferida)
 
